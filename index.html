@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aadil Raza — Developer portfolio" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Aadil Raza — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">AR<span>.</span></a>
+    <nav class="nav-wrap">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-inner reveal">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1 class="hero-title">Aadil Raza</h1>
+        <h2 class="hero-subtitle">Full-stack developer</h2>
+        <p class="hero-text">
+          I build clean, fast and thoughtful products for web and mobile.
+          Currently building <strong>StayOn</strong>.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View my work</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:aadilrazashaik@gmail.com">Email</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="section-index">01</span>
+        <h2 class="section-title">About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a self-driven developer who enjoys turning ideas into real,
+            polished products. I care about the details — performance, clean
+            interfaces, and code that's easy to live with.
+          </p>
+          <p>
+            Right now I'm building <strong>StayOn</strong>, a full-stack
+            stay-booking platform spanning backend APIs, a public web app, and an
+            iOS client. I like owning a feature end to end, from the database to
+            the pixels.
+          </p>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years coding</span></div>
+            <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Projects built</span></div>
+            <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Curiosity</span></div>
+          </div>
+        </div>
+        <div class="about-card reveal">
+          <div class="about-avatar">AR</div>
+          <h3>Aadil Raza</h3>
+          <p class="about-role">Full-stack Developer</p>
+          <ul class="about-list">
+            <li>India</li>
+            <li>Open to opportunities</li>
+            <li>aadilrazashaik@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <span class="section-index">02</span>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-top">
+            <h3>StayOn</h3>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener" aria-label="Live site">↗</a>
+              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
+            </div>
+          </div>
+          <p>
+            A full-stack stay-booking platform — phone+OTP auth, search and
+            browsing, and a stay-detail booking flow across web and iOS.
+          </p>
+          <ul class="tags"><li>Next.js</li><li>Node</li><li>iOS</li><li>Auth</li></ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <h3>Project Two</h3>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener" aria-label="Live site">↗</a>
+              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
+            </div>
+          </div>
+          <p>
+            Short description of another project you're proud of. Replace this
+            with your real work and a link.
+          </p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <h3>Project Three</h3>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener" aria-label="Live site">↗</a>
+              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
+            </div>
+          </div>
+          <p>
+            Another highlight. Describe the problem it solved and the tech you
+            used to build it.
+          </p>
+          <ul class="tags"><li>React</li><li>API</li><li>UI</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="section-head reveal">
+        <span class="section-index">03</span>
+        <h2 class="section-title">Skills &amp; tools</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Frontend</h3>
+          <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Next.js</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Backend</h3>
+          <ul class="chips"><li>Node.js</li><li>REST APIs</li><li>Auth / JWT</li><li>SQL</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Mobile</h3>
+          <ul class="chips"><li>iOS / Swift</li><li>Responsive UI</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Tools</h3>
+          <ul class="chips"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Figma</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="section-head reveal">
+        <span class="section-index">04</span>
+        <h2 class="section-title">Get in touch</h2>
+      </div>
+      <div class="contact-wrap reveal">
+        <p class="contact-lead">
+          Have a project in mind, or just want to say hi? My inbox is always open.
+        </p>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about it…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+        <div class="contact-socials">
+          <a href="mailto:aadilrazashaik@gmail.com">aadilrazashaik@gmail.com</a>
+          <span>•</span>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <span>•</span>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Aadil Raza</p>
+    <a href="#home" class="to-top">Back to top ↑</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
