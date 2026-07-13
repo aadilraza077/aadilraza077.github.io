@@ -4,36 +4,45 @@
   --radius-sm: 10px;
   --maxw:      980px;
   --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+  --mono:      "JetBrains Mono", Consolas, monospace;
 }
 
-/* Dark (default) */
+/* Dark (default) — deep blue-slate, indigo + teal accents */
 [data-theme="dark"] {
-  --bg:        #0b0b0f;
-  --surface:   #14141b;
-  --surface-2: #1b1b24;
-  --border:    rgba(255, 255, 255, 0.09);
-  --border-hi: rgba(255, 255, 255, 0.18);
-  --text:      #ededf2;
-  --text-dim:  #a2a2b2;
-  --text-mute: #6c6c7c;
-  --accent:    #7c5cff;
-  --accent-soft: rgba(124, 92, 255, 0.16);
+  --bg:        #0a0d14;
+  --surface:   #101521;
+  --surface-2: #161d2c;
+  --border:    rgba(148, 163, 184, 0.12);
+  --border-hi: rgba(148, 163, 184, 0.26);
+  --text:      #e7ecf5;
+  --text-dim:  #9aa6bb;
+  --text-mute: #64708a;
+  --accent:    #818cf8;
+  --accent-2:  #2dd4bf;
+  --accent-soft: rgba(129, 140, 248, 0.16);
+  --dot:       rgba(148, 163, 184, 0.14);
+  --glow-1:    rgba(99, 102, 241, 0.16);
+  --glow-2:    rgba(45, 212, 191, 0.10);
   --shadow:    0 12px 30px -18px rgba(0, 0, 0, 0.8);
 }
 
-/* Light */
+/* Light — warm paper white, deeper accents for contrast */
 [data-theme="light"] {
-  --bg:        #fbfbfd;
+  --bg:        #f7f8fc;
   --surface:   #ffffff;
-  --surface-2: #f3f3f7;
-  --border:    rgba(15, 15, 30, 0.10);
-  --border-hi: rgba(15, 15, 30, 0.22);
-  --text:      #16161d;
-  --text-dim:  #55555f;
-  --text-mute: #8a8a96;
-  --accent:    #6a45ff;
-  --accent-soft: rgba(106, 69, 255, 0.12);
-  --shadow:    0 12px 30px -20px rgba(20, 20, 40, 0.25);
+  --surface-2: #eef1f8;
+  --border:    rgba(30, 41, 59, 0.10);
+  --border-hi: rgba(30, 41, 59, 0.22);
+  --text:      #101625;
+  --text-dim:  #4b5568;
+  --text-mute: #7c86a0;
+  --accent:    #4f46e5;
+  --accent-2:  #0d9488;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --dot:       rgba(30, 41, 59, 0.10);
+  --glow-1:    rgba(99, 102, 241, 0.10);
+  --glow-2:    rgba(13, 148, 136, 0.08);
+  --shadow:    0 12px 30px -20px rgba(20, 30, 60, 0.25);
 }
 
 /* ===== Reset ===== */
@@ -48,6 +57,22 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background .25s ease, color .25s ease;
 }
+/* Soft accent glows (static) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(600px 420px at 12% -5%, var(--glow-1), transparent 70%),
+    radial-gradient(520px 380px at 88% 8%, var(--glow-2), transparent 70%);
+}
+/* Dot grid, fading out below the hero */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, #000 25%, transparent 75%);
+}
+
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; font-weight: 600; }
@@ -95,7 +120,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; font-w
 main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px); }
 .section { padding: clamp(64px, 11vh, 120px) 0; }
 .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 44px; }
-.section-index { font-family: "Space Grotesk", sans-serif; color: var(--accent); font-size: 0.95rem; font-weight: 600; }
+.section-index { font-family: var(--mono); color: var(--accent); font-size: 0.9rem; }
 .section-title { font-size: clamp(1.7rem, 4vw, 2.4rem); }
 
 /* ===== Hero ===== */
@@ -104,8 +129,13 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px)
   max-width: var(--maxw); margin: 0 auto;
   padding: 100px clamp(20px, 5vw, 32px) 60px;
 }
-.eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px; }
-.hero-title { font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: -2px; font-weight: 700; }
+.eyebrow { font-family: var(--mono); color: var(--accent-2); font-size: 0.88rem; margin-bottom: 14px; }
+.eyebrow::before { content: "// "; color: var(--text-mute); }
+.hero-title {
+  font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: -2px; font-weight: 700;
+  background: linear-gradient(100deg, var(--text) 35%, var(--accent) 75%, var(--accent-2) 105%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .hero-subtitle { font-size: clamp(1.2rem, 3vw, 1.7rem); margin-top: 4px; color: var(--text-dim); font-weight: 500; }
 .hero-text { max-width: 500px; color: var(--text-dim); margin-top: 20px; font-size: 1.05rem; }
 .hero-text strong { color: var(--text); }
@@ -162,7 +192,12 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px)
 .project-links a:hover { color: var(--accent); }
 .project-card p { color: var(--text-dim); font-size: 0.93rem; margin-bottom: 16px; }
 .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-.tags li { font-size: 0.76rem; color: var(--text-dim); background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 100px; }
+.tags li {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 24%, transparent);
+  padding: 4px 10px; border-radius: 100px;
+}
 
 /* ===== Skills ===== */
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
@@ -211,7 +246,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px)
 
 /* ===== Command palette ===== */
 kbd {
-  font: 500 0.72rem/1.4 "Inter", sans-serif;
+  font: 500 0.7rem/1.4 var(--mono);
   background: var(--surface-2); border: 1px solid var(--border); border-bottom-width: 2px;
   border-radius: 5px; padding: 2px 6px; color: var(--text-dim);
 }
@@ -274,7 +309,8 @@ kbd {
   transition: border-color .2s, box-shadow .2s;
 }
 .gh-repo:hover { border-color: var(--border-hi); box-shadow: var(--shadow); }
-.gh-repo h4 { font-family: "Space Grotesk", sans-serif; font-size: 0.98rem; margin-bottom: 6px; color: var(--accent); }
+.gh-repo h4 { font-family: var(--mono); font-size: 0.9rem; margin-bottom: 6px; color: var(--accent); }
+.gh-meta { font-family: var(--mono); }
 .gh-repo p { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 12px; }
 .gh-meta { display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-mute); font-size: 0.76rem; }
 
