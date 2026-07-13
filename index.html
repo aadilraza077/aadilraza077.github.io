@@ -33,6 +33,9 @@
       </ul>
     </nav>
     <div class="nav-actions">
+      <button class="cmdk-btn" id="cmdkBtn" aria-label="Open command palette" title="Command palette (Ctrl+K)">
+        <kbd>Ctrl</kbd><kbd>K</kbd>
+      </button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
         <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
@@ -64,10 +67,11 @@
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
         <div class="hero-socials">
-          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/aadilraza077" target="_blank" rel="noopener">GitHub</a>
           <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="mailto:aadilrazashaik@gmail.com">Email</a>
         </div>
+        <p class="kbd-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> to navigate like a pro</p>
       </div>
     </section>
 
@@ -121,7 +125,7 @@
             <h3>StayOn</h3>
             <div class="project-links">
               <a href="#" target="_blank" rel="noopener" aria-label="Live site">↗</a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
+              <a href="https://github.com/aadilraza077" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
             </div>
           </div>
           <p>
@@ -136,7 +140,7 @@
             <h3>Project Two</h3>
             <div class="project-links">
               <a href="#" target="_blank" rel="noopener" aria-label="Live site">↗</a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
+              <a href="https://github.com/aadilraza077" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
             </div>
           </div>
           <p>
@@ -151,7 +155,7 @@
             <h3>Project Three</h3>
             <div class="project-links">
               <a href="#" target="_blank" rel="noopener" aria-label="Live site">↗</a>
-              <a href="https://github.com/" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
+              <a href="https://github.com/aadilraza077" target="_blank" rel="noopener" aria-label="Source code">&lt;/&gt;</a>
             </div>
           </div>
           <p>
@@ -160,6 +164,12 @@
           </p>
           <ul class="tags"><li>React</li><li>API</li><li>UI</li></ul>
         </article>
+      </div>
+
+      <!-- Live GitHub activity (fetched client-side, hidden if unavailable) -->
+      <div class="gh-live" id="ghLive" hidden>
+        <h3><span class="gh-dot" aria-hidden="true"></span>Fresh from my GitHub</h3>
+        <div class="gh-repos" id="ghRepos"></div>
       </div>
     </section>
 
@@ -218,7 +228,7 @@
         <div class="contact-socials">
           <a href="mailto:aadilrazashaik@gmail.com">aadilrazashaik@gmail.com</a>
           <span>•</span>
-          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/aadilraza077" target="_blank" rel="noopener">GitHub</a>
           <span>•</span>
           <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -230,6 +240,16 @@
     <p>© <span id="year"></span> Aadil Raza</p>
     <a href="#home" class="to-top">Back to top ↑</a>
   </footer>
+
+  <!-- Command palette -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk-backdrop" data-close></div>
+    <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input id="cmdkInput" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" />
+      <ul id="cmdkList" role="listbox"></ul>
+      <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></p>
+    </div>
+  </div>
 
   <script src="js/script.js"></script>
 </body>
