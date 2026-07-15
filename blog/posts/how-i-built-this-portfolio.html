@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="No framework, no build step — how I built a portfolio with a theme system, a command palette, and a live GitHub feed in pure HTML, CSS and JS." />
+  <meta name="color-scheme" content="dark light" />
+  <title>How I built this portfolio with pure HTML, CSS and JS — Aadil Raza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <!-- Set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body data-root="../../">
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="../../index.html" class="logo">AR<span>.</span></a>
+    <nav class="nav-wrap">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../index.html#projects">Projects</a></li>
+        <li><a href="../" class="active">Blog</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="cmdk-btn" id="cmdkBtn" aria-label="Open command palette" title="Command palette (Ctrl+K)">
+        <kbd>Ctrl</kbd><kbd>K</kbd>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <article class="post page">
+      <a class="back-link" href="../">← All posts</a>
+      <h1>How I built this portfolio with pure HTML, CSS and JS</h1>
+      <p class="post-meta">
+        <time datetime="2026-07-15">Jul 15, 2026</time> · 6 min read ·
+        <span class="post-tag">#javascript</span> <span class="post-tag">#css</span> <span class="post-tag">#github-pages</span>
+      </p>
+
+      <div class="post-content">
+        <p>
+          Every developer portfolio tutorial starts the same way: <code>npx create-something</code>.
+          I went the other direction — this entire site is plain HTML, CSS and JavaScript.
+          No framework, no bundler, no build step. You can read every line of it in the
+          <a href="https://github.com/aadilraza077/aadilraza077.github.io" target="_blank" rel="noopener">source</a>,
+          and it deploys by pushing to a git branch.
+        </p>
+        <p>
+          Here are the interesting parts, and what I learned building them.
+        </p>
+
+        <h2>The theme system: two attributes and a paint trick</h2>
+        <p>
+          Light/dark mode sounds trivial until you hit the classic bug: the page flashes
+          the wrong theme for a split second on load. The fix is to decide the theme
+          <strong>before the browser paints anything</strong> — a tiny inline script in
+          the <code>&lt;head&gt;</code>, ahead of the stylesheet:
+        </p>
+        <pre><code>var saved = localStorage.getItem("theme");
+var theme = saved ||
+  (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+document.documentElement.setAttribute("data-theme", theme);</code></pre>
+        <p>
+          Everything else is CSS custom properties scoped to
+          <code>[data-theme="dark"]</code> and <code>[data-theme="light"]</code>.
+          Toggling the theme is one attribute swap — every color on the page follows,
+          because nothing is hard-coded.
+        </p>
+
+        <h2>A command palette in ~120 lines</h2>
+        <p>
+          The feature people notice most is <kbd>Ctrl</kbd>+<kbd>K</kbd>. It feels like
+          it needs a library; it doesn't. A command is just a label and a function:
+        </p>
+        <pre><code>const commands = [
+  { label: "Go to Projects", run: () => goTo("#projects") },
+  { label: "Toggle light / dark theme", run: toggleTheme },
+  { label: "Copy email address",
+    run: () => navigator.clipboard.writeText(EMAIL) },
+];</code></pre>
+        <p>
+          The rest is a filtered list with an active index: typing filters by substring,
+          arrow keys move the index, Enter runs the command. The whole thing is a
+          <code>&lt;div&gt;</code> overlay, an <code>&lt;input&gt;</code>, and one keydown
+          listener. Frameworks make this <em>easier to scale</em>, not easier to build.
+        </p>
+
+        <h2>A portfolio that updates itself</h2>
+        <p>
+          Static sites go stale. My fix: a "Fresh from my GitHub" section that fetches my
+          most recently pushed repositories from the public GitHub API at page load —
+          client-side, no backend, no tokens:
+        </p>
+        <pre><code>fetch(`https://api.github.com/users/${user}/repos?sort=pushed`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(render)
+  .catch(() => {}); // rate-limited or offline? section stays hidden</code></pre>
+        <p>
+          Two details matter here. First, <strong>fail silently</strong> — the section is
+          <code>hidden</code> by default and only appears on success, so an API hiccup
+          never shows a broken UI. Second, <strong>escape everything</strong> you inject
+          into <code>innerHTML</code>, even your own repo descriptions. Habits over trust.
+        </p>
+
+        <h2>Restraint is a feature</h2>
+        <p>
+          The first version had a typewriter effect, floating gradient blobs, and animated
+          counters. It looked busy, not polished. I cut nearly all of it. What survived:
+        </p>
+        <ul>
+          <li>One subtle fade-in on scroll (an <code>IntersectionObserver</code> that unobserves after firing — it runs once).</li>
+          <li>Color transitions on hover, ~200ms.</li>
+          <li>A static dot-grid background with two soft glows. Zero animation.</li>
+        </ul>
+        <p>
+          And a <code>prefers-reduced-motion</code> media query turns even that off.
+          Accessibility aside, the exercise of deleting animations taught me more about
+          design than adding them did.
+        </p>
+
+        <h2>Deploying: git push, done</h2>
+        <p>
+          The site lives in a repository named <code>username.github.io</code>, which
+          GitHub Pages serves at the domain root automatically. The entire deploy
+          pipeline is <code>git push</code>. For a static site, I struggle to justify
+          anything more complicated.
+        </p>
+
+        <h2>Takeaways</h2>
+        <ul>
+          <li>Vanilla JS is underrated for small sites — the browser platform covers more than you think.</li>
+          <li>Decide your theme before first paint, or live with the flash.</li>
+          <li>Fetch live data client-side where you can; design the failure path first.</li>
+          <li>Deleting features is a design skill. Practice it.</li>
+        </ul>
+        <p>
+          Questions or thoughts? Press <kbd>Ctrl</kbd>+<kbd>K</kbd> and copy my email —
+          that's what it's there for.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Aadil Raza</p>
+    <a href="../" class="to-top">← All posts</a>
+  </footer>
+
+  <!-- Command palette -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk-backdrop" data-close></div>
+    <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <input id="cmdkInput" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" />
+      <ul id="cmdkList" role="listbox"></ul>
+      <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></p>
+    </div>
+  </div>
+
+  <script src="../../js/script.js"></script>
+</body>
+</html>
