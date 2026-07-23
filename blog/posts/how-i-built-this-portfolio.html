@@ -3,9 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="No framework, no build step — how I built a portfolio with a theme system, a command palette, and a live GitHub feed in pure HTML, CSS and JS." />
-  <meta name="color-scheme" content="dark light" />
   <title>How I built this portfolio with pure HTML, CSS and JS — Aadil Raza</title>
+  <meta name="description" content="No framework, no build step — how I built a portfolio with a flash-free theme system, a command palette, and a live GitHub feed in pure HTML, CSS and JS." />
+  <meta name="author" content="Aadil Raza" />
+  <meta name="keywords" content="vanilla javascript, no framework, dark mode, command palette, github pages, css custom properties" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
+  <link rel="canonical" href="https://aadilraza077.github.io/blog/posts/how-i-built-this-portfolio.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Aadil Raza" />
+  <meta property="og:url" content="https://aadilraza077.github.io/blog/posts/how-i-built-this-portfolio.html" />
+  <meta property="og:title" content="How I built this portfolio with pure HTML, CSS and JS" />
+  <meta property="og:description" content="No framework, no build step — a flash-free theme system, a command palette, and a live GitHub feed in a few hundred lines of vanilla code." />
+  <meta property="og:image" content="https://aadilraza077.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="2026-07-15" />
+  <meta property="article:author" content="Aadil Raza" />
+  <meta property="article:tag" content="javascript" />
+  <meta property="article:tag" content="css" />
+  <meta property="article:tag" content="github-pages" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How I built this portfolio with pure HTML, CSS and JS" />
+  <meta name="twitter:description" content="No framework, no build step — a flash-free theme system, a command palette, and a live GitHub feed in a few hundred lines of vanilla code." />
+  <meta name="twitter:image" content="https://aadilraza077.github.io/assets/og-image.png" />
+
+  <!-- Icons -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -177,6 +208,26 @@ document.documentElement.setAttribute("data-theme", theme);</code></pre>
       <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></p>
     </div>
   </div>
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How I built this portfolio with pure HTML, CSS and JS",
+    "description": "No framework, no build step — a flash-free theme system, a command palette, and a live GitHub feed in a few hundred lines of vanilla code.",
+    "image": "https://aadilraza077.github.io/assets/og-image.png",
+    "datePublished": "2026-07-15",
+    "dateModified": "2026-07-15",
+    "keywords": "javascript, css, github-pages",
+    "author": { "@type": "Person", "name": "Aadil Raza", "url": "https://aadilraza077.github.io/" },
+    "publisher": { "@type": "Person", "name": "Aadil Raza" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://aadilraza077.github.io/blog/posts/how-i-built-this-portfolio.html"
+    }
+  }
+  </script>
 
   <script src="../../js/script.js"></script>
 </body>

@@ -7,15 +7,44 @@
      <h2> sections, <p> paragraphs, <pre><code> for code blocks (escape < as &lt;),
      <code> for inline code, <ul>/<ol> for lists, <blockquote> for quotes.
   4. Add an entry for the post in  blog/posts.js  (the listing sorts by date).
-  5. git add -A && git commit && git push
+  5. Add a <url> block for it in  sitemap.xml  so Google indexes it.
+  6. git add -A && git commit && git push
 -->
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="TODO: one-line post description (used by search engines)" />
-  <meta name="color-scheme" content="dark light" />
   <title>TODO: Post title — Aadil Raza</title>
+  <meta name="description" content="TODO: one-line post description (used by search engines and link previews)" />
+  <meta name="author" content="Aadil Raza" />
+  <meta name="keywords" content="TODO: comma, separated, keywords" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
+  <link rel="canonical" href="https://aadilraza077.github.io/blog/posts/TODO-slug.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Aadil Raza" />
+  <meta property="og:url" content="https://aadilraza077.github.io/blog/posts/TODO-slug.html" />
+  <meta property="og:title" content="TODO: Post title" />
+  <meta property="og:description" content="TODO: one-line post description" />
+  <meta property="og:image" content="https://aadilraza077.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="article:published_time" content="TODO-2026-01-01" />
+  <meta property="article:author" content="Aadil Raza" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TODO: Post title" />
+  <meta name="twitter:description" content="TODO: one-line post description" />
+  <meta name="twitter:image" content="https://aadilraza077.github.io/assets/og-image.png" />
+
+  <!-- Icons -->
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -106,6 +135,25 @@ function hello(name) {
       <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></p>
     </div>
   </div>
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "TODO: Post title",
+    "description": "TODO: one-line post description",
+    "image": "https://aadilraza077.github.io/assets/og-image.png",
+    "datePublished": "TODO-2026-01-01",
+    "dateModified": "TODO-2026-01-01",
+    "author": { "@type": "Person", "name": "Aadil Raza", "url": "https://aadilraza077.github.io/" },
+    "publisher": { "@type": "Person", "name": "Aadil Raza" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://aadilraza077.github.io/blog/posts/TODO-slug.html"
+    }
+  }
+  </script>
 
   <script src="../../js/script.js"></script>
 </body>
